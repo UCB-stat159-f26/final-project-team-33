@@ -1,0 +1,14 @@
+name: bpd-team33
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - geopandas
+  - matplotlib
+  - scipy
+  - statsmodels
+  - jupyterlab
+  - ipykernel
+  - pytest<9
