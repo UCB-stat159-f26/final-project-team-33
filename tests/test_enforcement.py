@@ -21,6 +21,7 @@ from scripts.enforcement import (
     VC_CATEGORY,
     _VC_CATEGORIES,
     assign_area,
+    bootstrap_spearman,
     categorize_vc,
     mercator_to_lonlat,
     parse_vc_sections,
@@ -182,6 +183,50 @@ class CategorizeVcTest(unittest.TestCase):
         sections = parse_vc_sections("VC 22350 UNSAFE SPEED|VC 5200(A) PLATES")
         self.assertEqual([categorize_vc(s) for s in sections],
                          ["speed", "registration_license"])
+
+
+class BootstrapSpearmanTest(unittest.TestCase):
+    def test_perfect_agreement_and_reversal(self):
+        x = [1, 2, 3, 4, 5, 6, 7, 8]
+        same = bootstrap_spearman(x, [10, 20, 30, 40, 50, 60, 70, 80], n_boot=500)
+        self.assertAlmostEqual(same["rho"], 1.0)
+        self.assertAlmostEqual(same["ci_low"], 1.0)
+        reverse = bootstrap_spearman(x, x[::-1], n_boot=500)
+        self.assertAlmostEqual(reverse["rho"], -1.0)
+        self.assertAlmostEqual(reverse["ci_high"], -1.0)
+
+    def test_only_ranks_matter(self):
+        # A huge value in one area changes nothing, because only order counts.
+        x = [1, 2, 3, 4, 5, 6]
+        a = bootstrap_spearman(x, [3, 1, 4, 2, 6, 5], n_boot=500)
+        b = bootstrap_spearman(x, [3, 1, 4, 2, 600, 5], n_boot=500)
+        self.assertAlmostEqual(a["rho"], b["rho"])
+
+    def test_interval_contains_estimate_and_is_reproducible(self):
+        rng = np.random.default_rng(0)
+        x = rng.poisson(20, size=30)
+        y = x * 5 + rng.poisson(40, size=30)
+        first = bootstrap_spearman(x, y, n_boot=2000, seed=1)
+        second = bootstrap_spearman(x, y, n_boot=2000, seed=1)
+        self.assertEqual(first, second)  # same seed, same answer
+        self.assertLessEqual(first["ci_low"], first["rho"])
+        self.assertGreaterEqual(first["ci_high"], first["rho"])
+        self.assertEqual(first["n"], 30)
+
+    def test_drops_resamples_where_rho_is_undefined(self):
+        # With 3 points, some resamples repeat one point three times, so every
+        # value ties and rho is undefined; those are dropped, not counted as 0.
+        result = bootstrap_spearman([1, 2, 3], [1, 3, 2], n_boot=1000)
+        self.assertLess(result["n_boot_used"], 1000)
+        self.assertGreater(result["n_boot_used"], 0)
+
+    def test_bad_inputs_raise(self):
+        with self.assertRaises(ValueError):
+            bootstrap_spearman([1, 2, 3], [1, 2])
+        with self.assertRaises(ValueError):
+            bootstrap_spearman([1, 2], [1, 2])
+        with self.assertRaises(ValueError):
+            bootstrap_spearman([1, 2, np.nan], [1, 2, 3])
 
 
 if __name__ == "__main__":

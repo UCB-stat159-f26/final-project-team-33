@@ -11,6 +11,9 @@ compared:
   both as California Vehicle Code (VC) text. We pull out the section numbers
   (``parse_vc_sections``) and sort them into shared categories (``categorize_vc``)
   so that crash causes and stop reasons can be compared directly.
+* To measure whether areas with more crashes also get more stops, we use a
+  Spearman rank correlation with a bootstrap confidence interval
+  (``bootstrap_spearman``).
 """
 
 import re
@@ -259,3 +262,83 @@ def categorize_vc(section):
     # e.g. "14601.2" (driving with a licence suspended for DUI) -> "14601".
     base = section.split(".")[0]
     return VC_CATEGORY.get(base, "other")
+
+
+def bootstrap_spearman(x, y, n_boot=10_000, ci=0.95, seed=159):
+    """Spearman rank correlation with a percentile bootstrap confidence interval.
+
+    Q4 asks whether areas that rank high on injury collisions also rank high on
+    traffic stops. Spearman's rho answers that using ranks only, so one very
+    busy area cannot dominate the result. With only 14 to 33 areas, the
+    p-value alone says little about how precise rho is, so we also bootstrap:
+    resample the areas with replacement (keeping each area's pair of counts
+    together), recompute rho each time, and take the middle ``ci`` share of
+    those values as the interval.
+
+    Parameters
+    ----------
+    x, y : array-like of float
+        Paired values, one per area (for example injury collisions and traffic
+        stops). Must be the same length, at least 3, with no missing values.
+    n_boot : int, default 10,000
+        Number of bootstrap resamples.
+    ci : float, default 0.95
+        Confidence level of the interval, between 0 and 1.
+    seed : int, default 159
+        Random seed, so the interval is the same every time the analysis runs.
+
+    Returns
+    -------
+    dict
+        ``rho`` (Spearman correlation on the original data), ``p_value``
+        (two-sided test of rho = 0 from scipy), ``ci_low`` and ``ci_high``
+        (bootstrap interval), ``n`` (number of areas), and ``n_boot_used``
+        (resamples kept; a resample is dropped if one variable is constant in
+        it, because rho is undefined then).
+
+    Raises
+    ------
+    ValueError
+        If the inputs differ in length, have fewer than 3 values, or contain
+        missing values.
+    """
+    # Imported here so the rest of the module does not depend on scipy.
+    from scipy.stats import spearmanr, rankdata
+
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    if x.shape != y.shape or x.ndim != 1:
+        raise ValueError("x and y must be one-dimensional and the same length")
+    if len(x) < 3:
+        raise ValueError("need at least 3 paired values")
+    if np.isnan(x).any() or np.isnan(y).any():
+        raise ValueError("x and y must not contain missing values")
+
+    rho, p_value = spearmanr(x, y)
+
+    rng = np.random.default_rng(seed)
+    n = len(x)
+    # Each row of `idx` is one resample of area positions, drawn with replacement.
+    idx = rng.integers(0, n, size=(n_boot, n))
+    boot = np.empty(n_boot)
+    for b in range(n_boot):
+        xb, yb = x[idx[b]], y[idx[b]]
+        # Spearman's rho is the Pearson correlation of the ranks (ties averaged).
+        rx, ry = rankdata(xb), rankdata(yb)
+        if rx.std() == 0 or ry.std() == 0:
+            boot[b] = np.nan  # undefined when every value is tied
+        else:
+            boot[b] = np.corrcoef(rx, ry)[0, 1]
+
+    kept = boot[~np.isnan(boot)]
+    alpha = (1 - ci) / 2
+    ci_low, ci_high = np.quantile(kept, [alpha, 1 - alpha])
+
+    return {
+        "rho": float(rho),
+        "p_value": float(p_value),
+        "ci_low": float(ci_low),
+        "ci_high": float(ci_high),
+        "n": n,
+        "n_boot_used": int(len(kept)),
+    }
