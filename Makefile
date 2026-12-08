@@ -1,0 +1,71 @@
+# Makefile for the Team 33 BPD project.
+#
+#   make env     create the conda environment, or update it if it already exists
+#   make all     run every analysis notebook in order, then the main narrative
+#   make test    run the unit tests
+#   make verify  check the raw BPD files against their recorded checksums
+#   make data    rebuild the 2025 extracts in data/bpd/2025/ from the raw files
+#   make clean   delete Q4's generated outputs (rebuild them with `make all`)
+#
+# Commands run inside the environment through `conda run`, so `make all` and
+# `make test` work without activating it first.
+
+ENV_NAME := bpd-team33
+RUN := conda run --no-capture-output -n $(ENV_NAME)
+
+# Notebooks run in this order: each one reads files the previous ones saved.
+# Add each question's notebooks here, before main.ipynb, which only displays
+# results and must run last.
+NOTEBOOKS := \
+	q4_01_clean.ipynb \
+	q4_02_enforcement_vs_crashes.ipynb \
+	q4_03_robustness.ipynb \
+	main.ipynb
+
+.PHONY: env all test verify data clean
+
+# Create the environment the first time; afterwards update it so it matches
+# environment.yml exactly (--prune removes packages that were taken out).
+# The last line registers it as a Jupyter kernel named "Python (bpd-team33)".
+env:
+	@if conda env list | grep -q "^$(ENV_NAME) "; then \
+		echo "Updating environment $(ENV_NAME)"; \
+		conda env update -n $(ENV_NAME) -f environment.yml --prune; \
+	else \
+		echo "Creating environment $(ENV_NAME)"; \
+		conda env create -f environment.yml; \
+	fi
+	$(RUN) python -m ipykernel install --user --name $(ENV_NAME) \
+		--display-name "Python ($(ENV_NAME))"
+
+# Execute each notebook in place, so the saved copies show fresh outputs.
+# kernel_name makes every notebook use this environment. The other options keep
+# reruns of an unchanged analysis from creating git diffs: record_timing=False
+# leaves out per-cell run times, and the second (non-executing) pass merges
+# printed output that Jupyter sometimes splits into chunks at random points.
+all:
+	@for nb in $(NOTEBOOKS); do \
+		echo "Running $$nb"; \
+		$(RUN) jupyter nbconvert --to notebook --execute --inplace \
+			--ExecutePreprocessor.kernel_name=$(ENV_NAME) \
+			--ExecutePreprocessor.record_timing=False $$nb || exit 1; \
+		$(RUN) jupyter nbconvert --to notebook --inplace \
+			--CoalesceStreamsPreprocessor.enabled=True $$nb || exit 1; \
+	done
+
+# unittest discovery also runs any pytest-style test classes written as unittest.
+test:
+	$(RUN) python -B -m unittest discover -s tests -v
+
+verify:
+	$(RUN) python scripts/bpd_data.py
+
+data:
+	$(RUN) python scripts/prepare_bpd_2025.py
+
+# Only removes files that `make all` recreates. Raw data, boundaries and the
+# 2025 extracts are never touched.
+clean:
+	rm -f data/processed/q4_*.csv
+	rm -f results/q4_*.csv
+	rm -f figures/q4_*.png
