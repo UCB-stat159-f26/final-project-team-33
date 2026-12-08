@@ -1,0 +1,23 @@
+# --- macOS system files ---
+.DS_Store
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Python caches ---
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Logs ---
+.server_logs/
+*.log
+
+# --- Editor / environment folders ---
+.vscode/
+.idea/
+.venv/
+.env
+
+# --- Local re-downloads from scripts/bpd_data.py --download-to ---
+downloads/
