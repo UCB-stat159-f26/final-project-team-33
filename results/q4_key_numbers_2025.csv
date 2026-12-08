@@ -1,0 +1,28 @@
+key,value,description
+collisions,784.0,Collisions in 2025
+injury_collisions,504.0,Injury collisions (any injury)
+injury_collisions_strict,366.0,"Minor, serious or fatal injury collisions"
+stop_person_rows,4588.0,Stop records (one per person) in 2025
+traffic_stops,2850.0,Traffic enforcement stops in Berkeley (one per stop)
+tract_rho,0.6105304582257071,"Spearman rho, tracts"
+tract_rho_ci_low,0.3112208918633743,"Spearman rho, tracts: 95% CI low"
+tract_rho_ci_high,0.7976175877267101,"Spearman rho, tracts: 95% CI high"
+beat_rho,0.2687231188346484,"Spearman rho, beats"
+beat_rho_ci_low,-0.4318388457595863,"Spearman rho, beats: 95% CI low"
+beat_rho_ci_high,0.760770147537746,"Spearman rho, beats: 95% CI high"
+tract_dispersion,48.02909273425352,"Poisson dispersion ratio, tracts (1 = no overdispersion)"
+tract_slope,1.0091429889701893,"Negative binomial slope (elasticity), tracts"
+tract_slope_ci_low,0.6215049899044207,"Slope, tracts: 95% CI low"
+tract_slope_ci_high,1.3967809880359578,"Slope, tracts: 95% CI high"
+tract_stops_ratio_if_crashes_double,2.0127151221395367,Tracts: stops multiply by this when injury collisions double
+beat_slope,0.22449532878729794,"Negative binomial slope (elasticity), beats"
+beat_slope_ci_low,-0.5411341461646573,"Slope, beats: 95% CI low"
+beat_slope_ci_high,0.9901248037392532,"Slope, beats: 95% CI high"
+tract_rho_robust_min,0.5765705816850679,Tracts: lowest rho across robustness checks
+tract_rho_robust_max,0.6663325829698381,Tracts: highest rho across robustness checks
+tract_slope_robust_min,0.9328419311995596,Tracts: lowest slope across robustness checks
+tract_slope_robust_max,1.2489795457258166,Tracts: highest slope across robustness checks
+beat_rho_loo_min,0.09366426725726447,Beats: lowest rho when leaving one beat out
+beat_rho_loo_max,0.4407730223871269,Beats: highest rho when leaving one beat out
+beat_p_slope_eq_1_min,0.047117345067185595,Beats: smallest p-value for slope = 1 across checks
+beat_p_slope_eq_1_max,0.2243660071168091,Beats: largest p-value for slope = 1 across checks
