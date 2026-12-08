@@ -23,6 +23,7 @@ from scripts.enforcement import (
     assign_area,
     bootstrap_spearman,
     categorize_vc,
+    fit_stops_model,
     mercator_to_lonlat,
     parse_vc_sections,
 )
@@ -227,6 +228,62 @@ class BootstrapSpearmanTest(unittest.TestCase):
             bootstrap_spearman([1, 2], [1, 2])
         with self.assertRaises(ValueError):
             bootstrap_spearman([1, 2, np.nan], [1, 2, 3])
+
+
+def simulate_areas(n, slope, alpha=None, seed=0):
+    """Fake area counts with a known crash slope, for testing fit_stops_model.
+
+    Stops are Poisson when alpha is None, otherwise negative binomial with
+    dispersion alpha (variance = mu + alpha * mu**2).
+    """
+    rng = np.random.default_rng(seed)
+    crashes = rng.integers(2, 60, size=n)
+    population = rng.integers(1000, 9000, size=n)
+    mu = np.exp(1.5 + slope * np.log(crashes))
+    if alpha is None:
+        stops = rng.poisson(mu)
+    else:
+        size = 1 / alpha
+        stops = rng.negative_binomial(size, size / (size + mu))
+    return pd.DataFrame({"injury_collisions": crashes, "traffic_stops": stops,
+                         "population": population})
+
+
+class FitStopsModelTest(unittest.TestCase):
+    def test_recovers_known_slope(self):
+        fit = fit_stops_model(simulate_areas(400, slope=1.0, alpha=0.5))
+        self.assertAlmostEqual(fit["slope"], 1.0, delta=0.15)
+        low, high = fit["slope_ci"]
+        self.assertTrue(low < 1.0 < high)
+        self.assertLess(fit["p_slope_0"], 0.001)   # clearly related to crashes
+        self.assertEqual(fit["n"], 400)
+
+    def test_detects_overdispersion(self):
+        overdispersed = fit_stops_model(simulate_areas(400, slope=1.0, alpha=0.5))
+        poisson_like = fit_stops_model(simulate_areas(400, slope=1.0, alpha=None))
+        self.assertGreater(overdispersed["dispersion"], 3)
+        self.assertAlmostEqual(poisson_like["dispersion"], 1.0, delta=0.3)
+        self.assertAlmostEqual(overdispersed["alpha"], 0.5, delta=0.2)
+
+    def test_slope_below_one_is_detected(self):
+        fit = fit_stops_model(simulate_areas(400, slope=0.3, alpha=0.3))
+        self.assertLess(fit["slope_ci"][1], 1.0)
+        self.assertLess(fit["p_slope_1"], 0.001)
+
+    def test_log_controls_enter_the_model(self):
+        fit = fit_stops_model(simulate_areas(100, slope=1.0, alpha=0.5),
+                              log_controls=["population"])
+        self.assertIn("log_population", fit["negbin"].params.index)
+        self.assertIn("log_injury_collisions", fit["negbin"].params.index)
+
+    def test_bad_inputs_raise(self):
+        areas = simulate_areas(20, slope=1.0, alpha=0.5)
+        zero_crash = areas.assign(injury_collisions=0)
+        with self.assertRaises(ValueError):
+            fit_stops_model(zero_crash)
+        negative_stops = areas.assign(traffic_stops=-1)
+        with self.assertRaises(ValueError):
+            fit_stops_model(negative_stops)
 
 
 if __name__ == "__main__":

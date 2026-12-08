@@ -14,6 +14,8 @@ compared:
 * To measure whether areas with more crashes also get more stops, we use a
   Spearman rank correlation with a bootstrap confidence interval
   (``bootstrap_spearman``).
+* To measure how stops scale with crashes, we fit Poisson and negative binomial
+  regressions of stops on injury collisions (``fit_stops_model``).
 """
 
 import re
@@ -341,4 +343,100 @@ def bootstrap_spearman(x, y, n_boot=10_000, ci=0.95, seed=159):
         "ci_high": float(ci_high),
         "n": n,
         "n_boot_used": int(len(kept)),
+    }
+
+
+def fit_stops_model(counts, crash_col="injury_collisions", stops_col="traffic_stops",
+                    log_controls=()):
+    """Fit count regressions of traffic stops on injury collisions across areas.
+
+    The model is
+
+        log(expected stops) = b0 + b1 * log(crashes) [+ b2 * log(control) ...]
+
+    so ``b1`` is an elasticity: if an area has 1% more injury collisions, it is
+    expected to have about ``b1``% more stops. ``b1 = 1`` means stops rise in
+    proportion to crashes (every area gets the same number of stops per
+    crash), ``b1 < 1`` means high-crash areas get fewer stops per crash, and
+    ``b1 = 0`` means stops do not depend on crashes at all.
+
+    Stops are counts, so we first fit a Poisson regression and measure
+    overdispersion: how much more the counts vary than a Poisson model allows
+    (Pearson chi-square divided by residual degrees of freedom; about 1 under
+    Poisson). When it is well above 1, the Poisson standard errors are too
+    small, so we also fit a negative binomial regression, which adds a
+    parameter (``alpha``) for the extra variation. The negative binomial fit is
+    the one to report.
+
+    Parameters
+    ----------
+    counts : pandas.DataFrame
+        One row per area, with the stop count, crash count and any controls.
+    crash_col : str, default "injury_collisions"
+        Column with the crash count. Must be positive in every row, because
+        the model uses its logarithm.
+    stops_col : str, default "traffic_stops"
+        Column with the stop count (the outcome). Non-negative whole numbers.
+    log_controls : sequence of str, default ()
+        Extra columns entered as logarithms, for example ``["population"]``.
+        Must be positive in every row.
+
+    Returns
+    -------
+    dict
+        ``poisson`` and ``negbin`` (fitted statsmodels results), ``dispersion``
+        (Pearson chi-square / df from the Poisson fit), ``slope`` (the
+        negative binomial b1), ``slope_ci`` (its 95% confidence interval as a
+        tuple), ``p_slope_0`` and ``p_slope_1`` (two-sided p-values for
+        b1 = 0 and b1 = 1), ``alpha`` (negative binomial dispersion) and ``n``
+        (number of areas).
+
+    Raises
+    ------
+    ValueError
+        If a crash or control value is zero, negative or missing, or a stop
+        count is negative or missing.
+    """
+    import statsmodels.api as sm
+
+    stops = counts[stops_col].to_numpy(dtype=float)
+    if np.isnan(stops).any() or (stops < 0).any():
+        raise ValueError(f"{stops_col} must be non-negative with no missing values")
+
+    # Design matrix: a constant plus the log of the crash count and each control.
+    design = pd.DataFrame(index=counts.index)
+    for col in [crash_col, *log_controls]:
+        values = counts[col].to_numpy(dtype=float)
+        if np.isnan(values).any() or (values <= 0).any():
+            raise ValueError(f"{col} must be positive in every row (the model uses its log)")
+        design[f"log_{col}"] = np.log(values)
+    design = sm.add_constant(design, has_constant="add")
+    slope_name = f"log_{crash_col}"
+
+    # A named Series so model summaries label the outcome (e.g. "traffic_stops").
+    stops = pd.Series(stops, index=counts.index, name=stops_col)
+    poisson = sm.GLM(stops, design, family=sm.families.Poisson()).fit()
+    dispersion = poisson.pearson_chi2 / poisson.df_resid
+
+    # disp=0 silences the optimizer's progress messages.
+    negbin = sm.NegativeBinomial(stops, design).fit(disp=0, maxiter=200)
+    slope = negbin.params[slope_name]
+    se = negbin.bse[slope_name]
+    ci_low, ci_high = negbin.conf_int().loc[slope_name]
+
+    # Wald tests of b1 = 0 (no relation) and b1 = 1 (stops proportional to crashes).
+    from scipy.stats import norm
+    p_slope_0 = 2 * norm.sf(abs(slope / se))
+    p_slope_1 = 2 * norm.sf(abs((slope - 1) / se))
+
+    return {
+        "poisson": poisson,
+        "negbin": negbin,
+        "dispersion": float(dispersion),
+        "slope": float(slope),
+        "slope_ci": (float(ci_low), float(ci_high)),
+        "p_slope_0": float(p_slope_0),
+        "p_slope_1": float(p_slope_1),
+        "alpha": float(negbin.params["alpha"]),
+        "n": int(len(counts)),
     }
