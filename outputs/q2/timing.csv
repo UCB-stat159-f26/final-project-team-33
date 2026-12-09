@@ -1,0 +1,181 @@
+source,day_group,width_hours,start_hour,count,total,percent
+Calls,All days,1,0,5,625,0.800000
+Calls,All days,1,1,7,625,1.120000
+Calls,All days,1,2,6,625,0.960000
+Calls,All days,1,3,1,625,0.160000
+Calls,All days,1,4,4,625,0.640000
+Calls,All days,1,5,3,625,0.480000
+Calls,All days,1,6,8,625,1.280000
+Calls,All days,1,7,10,625,1.600000
+Calls,All days,1,8,30,625,4.800000
+Calls,All days,1,9,32,625,5.120000
+Calls,All days,1,10,43,625,6.880000
+Calls,All days,1,11,31,625,4.960000
+Calls,All days,1,12,42,625,6.720000
+Calls,All days,1,13,47,625,7.520000
+Calls,All days,1,14,50,625,8.000000
+Calls,All days,1,15,51,625,8.160000
+Calls,All days,1,16,47,625,7.520000
+Calls,All days,1,17,62,625,9.920000
+Calls,All days,1,18,39,625,6.240000
+Calls,All days,1,19,38,625,6.080000
+Calls,All days,1,20,28,625,4.480000
+Calls,All days,1,21,14,625,2.240000
+Calls,All days,1,22,13,625,2.080000
+Calls,All days,1,23,14,625,2.240000
+Calls,Weekdays,1,0,2,496,0.403226
+Calls,Weekdays,1,1,2,496,0.403226
+Calls,Weekdays,1,2,5,496,1.008065
+Calls,Weekdays,1,3,1,496,0.201613
+Calls,Weekdays,1,4,4,496,0.806452
+Calls,Weekdays,1,5,2,496,0.403226
+Calls,Weekdays,1,6,6,496,1.209677
+Calls,Weekdays,1,7,9,496,1.814516
+Calls,Weekdays,1,8,29,496,5.846774
+Calls,Weekdays,1,9,25,496,5.040323
+Calls,Weekdays,1,10,35,496,7.056452
+Calls,Weekdays,1,11,19,496,3.830645
+Calls,Weekdays,1,12,30,496,6.048387
+Calls,Weekdays,1,13,37,496,7.459677
+Calls,Weekdays,1,14,41,496,8.266129
+Calls,Weekdays,1,15,42,496,8.467742
+Calls,Weekdays,1,16,38,496,7.661290
+Calls,Weekdays,1,17,54,496,10.887097
+Calls,Weekdays,1,18,32,496,6.451613
+Calls,Weekdays,1,19,31,496,6.250000
+Calls,Weekdays,1,20,20,496,4.032258
+Calls,Weekdays,1,21,12,496,2.419355
+Calls,Weekdays,1,22,10,496,2.016129
+Calls,Weekdays,1,23,10,496,2.016129
+Calls,Weekends,1,0,3,129,2.325581
+Calls,Weekends,1,1,5,129,3.875969
+Calls,Weekends,1,2,1,129,0.775194
+Calls,Weekends,1,3,0,129,0.000000
+Calls,Weekends,1,4,0,129,0.000000
+Calls,Weekends,1,5,1,129,0.775194
+Calls,Weekends,1,6,2,129,1.550388
+Calls,Weekends,1,7,1,129,0.775194
+Calls,Weekends,1,8,1,129,0.775194
+Calls,Weekends,1,9,7,129,5.426357
+Calls,Weekends,1,10,8,129,6.201550
+Calls,Weekends,1,11,12,129,9.302326
+Calls,Weekends,1,12,12,129,9.302326
+Calls,Weekends,1,13,10,129,7.751938
+Calls,Weekends,1,14,9,129,6.976744
+Calls,Weekends,1,15,9,129,6.976744
+Calls,Weekends,1,16,9,129,6.976744
+Calls,Weekends,1,17,8,129,6.201550
+Calls,Weekends,1,18,7,129,5.426357
+Calls,Weekends,1,19,7,129,5.426357
+Calls,Weekends,1,20,8,129,6.201550
+Calls,Weekends,1,21,2,129,1.550388
+Calls,Weekends,1,22,3,129,2.325581
+Calls,Weekends,1,23,4,129,3.100775
+Collisions,All days,1,0,0,499,0.000000
+Collisions,All days,1,1,2,499,0.400802
+Collisions,All days,1,2,2,499,0.400802
+Collisions,All days,1,3,1,499,0.200401
+Collisions,All days,1,4,4,499,0.801603
+Collisions,All days,1,5,4,499,0.801603
+Collisions,All days,1,6,9,499,1.803607
+Collisions,All days,1,7,12,499,2.404810
+Collisions,All days,1,8,29,499,5.811623
+Collisions,All days,1,9,21,499,4.208417
+Collisions,All days,1,10,27,499,5.410822
+Collisions,All days,1,11,21,499,4.208417
+Collisions,All days,1,12,38,499,7.615230
+Collisions,All days,1,13,39,499,7.815631
+Collisions,All days,1,14,40,499,8.016032
+Collisions,All days,1,15,41,499,8.216433
+Collisions,All days,1,16,43,499,8.617234
+Collisions,All days,1,17,58,499,11.623246
+Collisions,All days,1,18,28,499,5.611222
+Collisions,All days,1,19,18,499,3.607214
+Collisions,All days,1,20,23,499,4.609218
+Collisions,All days,1,21,16,499,3.206413
+Collisions,All days,1,22,15,499,3.006012
+Collisions,All days,1,23,8,499,1.603206
+Collisions,Weekdays,1,0,0,403,0.000000
+Collisions,Weekdays,1,1,0,403,0.000000
+Collisions,Weekdays,1,2,1,403,0.248139
+Collisions,Weekdays,1,3,1,403,0.248139
+Collisions,Weekdays,1,4,4,403,0.992556
+Collisions,Weekdays,1,5,4,403,0.992556
+Collisions,Weekdays,1,6,8,403,1.985112
+Collisions,Weekdays,1,7,9,403,2.233251
+Collisions,Weekdays,1,8,29,403,7.196030
+Collisions,Weekdays,1,9,16,403,3.970223
+Collisions,Weekdays,1,10,20,403,4.962779
+Collisions,Weekdays,1,11,15,403,3.722084
+Collisions,Weekdays,1,12,29,403,7.196030
+Collisions,Weekdays,1,13,31,403,7.692308
+Collisions,Weekdays,1,14,33,403,8.188586
+Collisions,Weekdays,1,15,33,403,8.188586
+Collisions,Weekdays,1,16,34,403,8.436725
+Collisions,Weekdays,1,17,53,403,13.151365
+Collisions,Weekdays,1,18,22,403,5.459057
+Collisions,Weekdays,1,19,15,403,3.722084
+Collisions,Weekdays,1,20,16,403,3.970223
+Collisions,Weekdays,1,21,12,403,2.977667
+Collisions,Weekdays,1,22,11,403,2.729529
+Collisions,Weekdays,1,23,7,403,1.736973
+Collisions,Weekends,1,0,0,96,0.000000
+Collisions,Weekends,1,1,2,96,2.083333
+Collisions,Weekends,1,2,1,96,1.041667
+Collisions,Weekends,1,3,0,96,0.000000
+Collisions,Weekends,1,4,0,96,0.000000
+Collisions,Weekends,1,5,0,96,0.000000
+Collisions,Weekends,1,6,1,96,1.041667
+Collisions,Weekends,1,7,3,96,3.125000
+Collisions,Weekends,1,8,0,96,0.000000
+Collisions,Weekends,1,9,5,96,5.208333
+Collisions,Weekends,1,10,7,96,7.291667
+Collisions,Weekends,1,11,6,96,6.250000
+Collisions,Weekends,1,12,9,96,9.375000
+Collisions,Weekends,1,13,8,96,8.333333
+Collisions,Weekends,1,14,7,96,7.291667
+Collisions,Weekends,1,15,8,96,8.333333
+Collisions,Weekends,1,16,9,96,9.375000
+Collisions,Weekends,1,17,5,96,5.208333
+Collisions,Weekends,1,18,6,96,6.250000
+Collisions,Weekends,1,19,3,96,3.125000
+Collisions,Weekends,1,20,7,96,7.291667
+Collisions,Weekends,1,21,4,96,4.166667
+Collisions,Weekends,1,22,4,96,4.166667
+Collisions,Weekends,1,23,1,96,1.041667
+Calls,All days,4,0,19,625,3.040000
+Calls,All days,4,4,25,625,4.000000
+Calls,All days,4,8,136,625,21.760000
+Calls,All days,4,12,190,625,30.400000
+Calls,All days,4,16,186,625,29.760000
+Calls,All days,4,20,69,625,11.040000
+Calls,Weekdays,4,0,10,496,2.016129
+Calls,Weekdays,4,4,21,496,4.233871
+Calls,Weekdays,4,8,108,496,21.774194
+Calls,Weekdays,4,12,150,496,30.241935
+Calls,Weekdays,4,16,155,496,31.250000
+Calls,Weekdays,4,20,52,496,10.483871
+Calls,Weekends,4,0,9,129,6.976744
+Calls,Weekends,4,4,4,129,3.100775
+Calls,Weekends,4,8,28,129,21.705426
+Calls,Weekends,4,12,40,129,31.007752
+Calls,Weekends,4,16,31,129,24.031008
+Calls,Weekends,4,20,17,129,13.178295
+Collisions,All days,4,0,5,499,1.002004
+Collisions,All days,4,4,29,499,5.811623
+Collisions,All days,4,8,98,499,19.639279
+Collisions,All days,4,12,158,499,31.663327
+Collisions,All days,4,16,147,499,29.458918
+Collisions,All days,4,20,62,499,12.424850
+Collisions,Weekdays,4,0,2,403,0.496278
+Collisions,Weekdays,4,4,25,403,6.203474
+Collisions,Weekdays,4,8,80,403,19.851117
+Collisions,Weekdays,4,12,126,403,31.265509
+Collisions,Weekdays,4,16,124,403,30.769231
+Collisions,Weekdays,4,20,46,403,11.414392
+Collisions,Weekends,4,0,3,96,3.125000
+Collisions,Weekends,4,4,4,96,4.166667
+Collisions,Weekends,4,8,18,96,18.750000
+Collisions,Weekends,4,12,32,96,33.333333
+Collisions,Weekends,4,16,23,96,23.958333
+Collisions,Weekends,4,20,16,96,16.666667
