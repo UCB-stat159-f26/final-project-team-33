@@ -17,10 +17,10 @@ RUN := conda run --no-capture-output -n $(ENV_NAME)
 # Add each question's notebooks here, before main.ipynb, which only displays
 # results and must run last.
 NOTEBOOKS := \
-	q1_01_stop_duration.ipynb \
-	q4_01_clean.ipynb \
-	q4_02_enforcement_vs_crashes.ipynb \
-	q4_03_robustness.ipynb \
+	notebooks/q1_01_stop_duration.ipynb \
+	notebooks/q4_01_clean.ipynb \
+	notebooks/q4_02_enforcement_vs_crashes.ipynb \
+	notebooks/q4_03_robustness.ipynb \
 	main.ipynb
 
 .PHONY: env all test verify data clean

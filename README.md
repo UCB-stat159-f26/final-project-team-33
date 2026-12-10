@@ -42,12 +42,15 @@ Every raw file has a recorded source link and SHA-256 checksum in a `sources.csv
 ```
 .
 ├── main.ipynb                 # main narrative: summarises all results, no heavy computation
-├── q4_01_clean.ipynb          # Q4: clean 2025 stops and collisions, assign areas, count
-├── q4_02_enforcement_vs_crashes.ipynb   # Q4: maps, rank correlation, regression
-├── q4_03_robustness.ipynb     # Q4: robustness checks and key numbers for the report
+├── notebooks/                 # analysis notebooks, run in order by `make all`
+│   ├── q1_01_stop_duration.ipynb          # Q1: stop duration with and without a call
+│   ├── q4_01_clean.ipynb                  # Q4: clean 2025 stops and collisions, assign areas, count
+│   ├── q4_02_enforcement_vs_crashes.ipynb # Q4: maps, rank correlation, regression
+│   └── q4_03_robustness.ipynb             # Q4: robustness checks and key numbers for the report
 ├── scripts/
 │   ├── bpd_data.py            # verify or re-download the raw BPD files
 │   ├── prepare_bpd_2025.py    # build the 2025 extracts from the raw files
+│   ├── stop_duration.py       # Q1 helper functions (documented and tested)
 │   └── enforcement.py         # Q4 helper functions (documented and tested)
 ├── tests/                     # unit tests for the scripts
 ├── data/
@@ -60,7 +63,7 @@ Every raw file has a recorded source link and SHA-256 checksum in a `sources.csv
 └── Makefile                   # env, all, test, verify, data, clean
 ```
 
-> **TODO (team):** add Q1 to Q3 notebooks and modules as they are merged.
+> **TODO (team):** add Q2 and Q3 notebooks and modules as they are merged.
 
 ## Running the analysis
 
