@@ -5,7 +5,7 @@
 #   make test    run the unit tests
 #   make verify  check the raw BPD files against their recorded checksums
 #   make data    rebuild the 2025 extracts in data/bpd/2025/ from the raw files
-#   make clean   delete Q4's generated outputs (rebuild them with `make all`)
+#   make clean   delete generated Q1 and Q4 outputs (rebuild them with `make all`)
 #
 # Commands run inside the environment through `conda run`, so `make all` and
 # `make test` work without activating it first.
@@ -17,6 +17,7 @@ RUN := conda run --no-capture-output -n $(ENV_NAME)
 # Add each question's notebooks here, before main.ipynb, which only displays
 # results and must run last.
 NOTEBOOKS := \
+	q1_01_stop_duration.ipynb \
 	q4_01_clean.ipynb \
 	q4_02_enforcement_vs_crashes.ipynb \
 	q4_03_robustness.ipynb \
@@ -68,4 +69,6 @@ data:
 clean:
 	rm -f data/processed/q4_*.csv
 	rm -f results/q4_*.csv
+	rm -f results/q1_*.csv
 	rm -f figures/q4_*.png
+	rm -f figures/q1_*.png

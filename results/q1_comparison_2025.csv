@@ -1,0 +1,3 @@
+stop_type,median_with_call,median_without_call,diff,ci_low,ci_high,p_value
+Pedestrian,20.0,10.0,10.0,5.0,10.0,0.0001999600079984003
+Vehicle,20.0,8.0,12.0,7.0,12.0,0.0001999600079984003
