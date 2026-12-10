@@ -1,0 +1,3 @@
+filename,source_title,source_page,download_url,retrieved_on,data_rows,sha256
+police_beats.geojson,Police Beats (Balanced_Beats_V2),https://www.arcgis.com/home/item.html?id=7b1491d61e424674972f98c582afc374,https://services7.arcgis.com/vIHhVXjE1ToSg0Fz/arcgis/rest/services/Balanced_Beats_V2/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson,2026-12-07,14,149d3dbebe73aa153ac0faae46a50ebdae725dc0fa07474ae2117d3a26e559e7
+census_tracts_2010.geojson,Census_tracts_2010 (City of Berkeley Open Data),https://data.cityofberkeley.info/d/r8ss-h3nd,https://data.cityofberkeley.info/resource/r8ss-h3nd.geojson?$limit=500,2026-12-07,33,ecd5f944bc51433d76711173334578fc3d47006c3e0e2df4138f2ad92d4d440f

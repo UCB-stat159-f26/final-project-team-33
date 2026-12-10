@@ -1,0 +1,5 @@
+stop_type,call_for_service,n_stops,q25,median,q75
+Pedestrian,False,476,10.0,10.0,15.0
+Pedestrian,True,851,10.0,20.0,30.0
+Vehicle,False,2978,5.0,8.0,10.0
+Vehicle,True,100,10.0,20.0,30.0
