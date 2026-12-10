@@ -19,9 +19,11 @@ The Berkeley Police Department publishes data on traffic stops, calls for servic
 
 ## Key findings
 
+**Q1.** In 2025, stops that began with a call for service lasted longer than stops that did not, for both vehicles and pedestrians. The median vehicle stop was 20 minutes with a call and 8 minutes without (difference 12 minutes, 95% CI 7 to 12); the median pedestrian stop was 20 minutes with a call and 10 minutes without (difference 10 minutes, 95% CI 5 to 10). Both gaps exceed every one of 5,000 random shuffles of the call label (permutation p-value about 0.0002). See the Q1 section of [`main.ipynb`](main.ipynb).
+
 **Q4.** Across Berkeley's 33 census tracts, traffic stops rise roughly in proportion to injury collisions: a tract with twice as many injury collisions gets about twice as many stops (Spearman rho 0.61, 95% CI 0.31 to 0.80; negative binomial elasticity 1.01, 95% CI 0.62 to 1.40). The result holds under every robustness check. At the level of BPD's 14 police beats, the relationship is too weak and noisy to detect with one year of data. See the Q4 section of [`main.ipynb`](main.ipynb).
 
-> **TODO (Q1 to Q3 owners):** one short paragraph each.
+> **TODO (Q2 and Q3 owners):** one short paragraph each.
 
 ## Data
 
