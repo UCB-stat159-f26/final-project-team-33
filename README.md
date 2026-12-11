@@ -4,7 +4,7 @@
 
 STAT 159 (Fall 2026) final project, Team 33.
 
-> **TODO (team):** add the link to the project website once it is deployed.
+[Read the main report](main.ipynb) · [Author contributions and reflections](contributions_and_reflections.ipynb) · [Project website on GitHub Pages](https://ucb-stat159-f26.github.io/final-project-team-33/) (available after deployment)
 
 ## Overview
 
@@ -41,6 +41,7 @@ The [BPD source manifest](data/bpd/sources.csv) records checksums for the stop, 
 ```
 .
 ├── main.ipynb                 # main narrative: summarises all results, no heavy computation
+├── contributions_and_reflections.ipynb   # individual contributions and reflections
 ├── notebooks/                 # analysis notebooks, run in order by `make all`
 │   ├── q1_01_stop_duration.ipynb          # Q1: stop duration with and without a call
 │   ├── q2_injury_timing.ipynb             # Q2 hourly injury calls and collisions
@@ -111,7 +112,9 @@ runs the Python tests in [`tests/`](tests/) with `unittest` and the [Q3 R tests]
 
 ## Authors and contributions
 
-> **TODO (team):** team member names, and a link to the contributions and reflections notebook.
+Rosa Jahankhah, David H. Collin, Esteban Lopez and Reema Rafifar.
+
+The [contributions and reflections notebook](contributions_and_reflections.ipynb) contains individual accounts of the project work.
 
 ## License
 
