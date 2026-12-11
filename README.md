@@ -47,7 +47,7 @@ Files for each question start with its number (`q1_` to `q4_`). Analysis noteboo
 │   ├── q1_01_stop_duration.ipynb          # Q1: stop duration with and without a call
 │   ├── q2_01_injury_timing.ipynb          # Q2: hourly injury calls and collisions
 │   ├── q2_README.md                       # Q2: data definitions and outputs
-│   ├── q3_01_filter_use_of_force.qmd      # Q3: extract 2025 use-of-force records
+│   ├── q3_01_filter_use_of_force.ipynb    # Q3: extract 2025 use-of-force records (R)
 │   ├── q3_02_uof_cfs_rates.ipynb          # Q3: use-of-force rates by call type (R)
 │   ├── q4_01_clean.ipynb                  # Q4: clean 2025 stops and collisions, assign areas, count
 │   ├── q4_02_enforcement_vs_crashes.ipynb # Q4: maps, rank correlation, regression

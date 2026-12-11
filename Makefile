@@ -17,6 +17,7 @@ RUN := conda run --no-capture-output -n $(ENV_NAME)
 # Add each question's notebooks here, before main.ipynb, which only displays
 # results and must run last.
 R_NOTEBOOKS := \
+	notebooks/q3_01_filter_use_of_force.ipynb \
 	notebooks/q3_02_uof_cfs_rates.ipynb
 
 NOTEBOOKS := \
