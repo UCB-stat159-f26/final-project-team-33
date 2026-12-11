@@ -1,10 +1,11 @@
 
 ```{r}
-library(tidyverse)
-uof_data <- read.csv("/Users/estebanlopez/Downloads/use_of_force.csv")
+library(dplyr)
+library(lubridate)
+uof_data <- read.csv("../data/use_of_force.csv")
 filtered_uof_data <- uof_data |>
     mutate(date = as.Date(OccurredDate)) |>
     filter(year(date) == 2025)
 
-write.csv(filtered_uof_data, "/Users/estebanlopez/Downloads/use_of_force_2025.csv", row.names = FALSE)
+write.csv(filtered_uof_data, "../data/use_of_force_2025.csv", row.names = FALSE)
 ```
