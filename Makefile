@@ -25,6 +25,7 @@ NOTEBOOKS := \
 	notebooks/q4_01_clean.ipynb \
 	notebooks/q4_02_enforcement_vs_crashes.ipynb \
 	notebooks/q4_03_robustness.ipynb \
+	contributions_and_reflections.ipynb \
 	main.ipynb
 
 .PHONY: env all test verify data clean
