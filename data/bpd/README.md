@@ -12,7 +12,7 @@ The `raw/` folder contains the stop, calls for service, and collision CSV export
 | Collisions, 2011 onward | `raw/collisions.csv` | [BPD release](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/fcb1720b81844fed9d2212ffe2f35c74/about) |
 | Use of force, January 2, 2021 through December 6, 2026 | `raw/use_of_force.csv` | Transparency Hub Use of Force release (link to be added) |
 
-The use-of-force export (9,969 rows, one per force application) was added on December 8, 2026 for Q3. It is not yet in the source table, so `make verify` does not check it.
+The use-of-force export (9,970 rows, one per force application) was added on December 8, 2026 for Q3. It is not yet in the source table, so `make verify` does not check it.
 
 Both calls-for-service releases contain records dated 2021. The files are stored separately because their coverage overlaps and their column names differ.
 
