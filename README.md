@@ -4,18 +4,16 @@
 
 STAT 159 (Fall 2026) final project, Team 33.
 
-> **TODO (team):** add the link to the project website once it is deployed.
+[Read the main report](main.ipynb) · [Author contributions and reflections](contributions_and_reflections.ipynb) · [Project website on GitHub Pages](https://ucb-stat159-f26.github.io/final-project-team-33/) (available after deployment)
 
 ## Overview
 
-The Berkeley Police Department publishes data on traffic stops, calls for service, use of force and traffic collisions through its [Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search). We use the 2025 records to ask four questions about how police activity relates to public safety in Berkeley:
+A citywide total can hide differences that matter to residents. Two areas can have the same number of traffic stops even if one has many more injury crashes. A common type of call can appear often in force reports even when its force rate is low. We compare stop duration, call volume, crash timing and geography using four 2025 datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search).
 
 1. **Stop duration.** How does the duration of a police stop differ depending on whether it began with a call for service, and does that hold for both pedestrian and vehicle stops?
 2. **Timing of injuries.** Do injury-related traffic calls and reported injury collisions peak at the same times of day, and does the pattern change on weekends?
 3. **Use of force by call type.** Do use-of-force incidents come disproportionately from certain call types once you adjust for how often each call type happens?
 4. **Traffic enforcement and crashes.** Is traffic enforcement aimed at where crashes happen? Do the areas with the most injury collisions also get the most traffic stops?
-
-> **TODO (team):** a few sentences on why these questions matter.
 
 ## Key findings
 
@@ -23,9 +21,9 @@ The Berkeley Police Department publishes data on traffic stops, calls for servic
 
 **Q2.** Injury-related traffic calls and reported injury collisions both peaked from 5 to 6 p.m. on weekdays. On weekends each series had two tied peak hours, sharing noon to 1 p.m. With four-hour intervals starting at midnight, 31% of weekend calls and 33% of weekend injury collision reports fell between noon and 4 p.m. [Q2 analysis notebook](notebooks/q2_injury_timing.ipynb) · [Data definitions and results](outputs/q2/README.md)
 
-**Q3.** When analyzing 2025 data, use of force incidents do come disproportionally for specific call types. Compared to the citywide baseline of 2.93 use of force incidents per 1000 calls, the 'Violent/Weapons' calls have a rate ratio nearly 6 times higher than the citywide average (95% bootstrap CI ~3.6–8.5, higher than 1.0) Other categories such as 'Disturbance' and 'Stops and Proactive' are not very statistically distinguishable from the citywide average. Once adjusted for call volume, welfare and mental health calls don't appear to generate disproportionate force. 
+**Q3.** We matched 130 of 277 recorded force incidents by date and block address across 44,403 eligible dispatched calls. Violent/weapons calls had the highest matched rate, 17.05 per 1,000 calls, versus 2.93 per 1,000 citywide (rate ratio 5.82, 95% interval 3.59–8.49). [Q3 analysis](notebooks/02_uof_cfs_rates.ipynb) · [Rate table](results/uof_rate_ratios.csv)
 
-**Q4.** Across Berkeley's 33 census tracts, traffic stops rise roughly in proportion to injury collisions: a tract with twice as many injury collisions gets about twice as many stops (Spearman rho 0.61, 95% CI 0.31 to 0.80; negative binomial elasticity 1.01, 95% CI 0.62 to 1.40). The result holds under every robustness check. At the level of BPD's 14 police beats, the relationship is too weak and noisy to detect with one year of data. See the Q4 section of [`main.ipynb`](main.ipynb).
+**Q4.** Across 33 census tracts, a tract with twice as many injury collisions had about twice as many expected traffic stops in the fitted model (slope 1.01, 95% interval 0.62–1.40). The rank correlation was 0.61. Estimates across the 14 police beats were too imprecise to draw the same conclusion. [Q4 analysis](notebooks/q4_02_enforcement_vs_crashes.ipynb) · [Sensitivity checks](notebooks/q4_03_robustness.ipynb)
 
 ## Data
 
@@ -36,13 +34,14 @@ The Berkeley Police Department publishes data on traffic stops, calls for servic
 | BPD Use of Force (Q3) | [Raw records](data/raw_use_of_force.csv), [2025 extract](data/use_of_force_2025.csv) |
 | Census tract and police beat boundaries (used by Q4) | [`data/boundaries/`](data/boundaries/), described in [`data/boundaries/README.md`](data/boundaries/README.md) |
 
-Every raw file has a recorded source link and SHA-256 checksum in a `sources.csv` file next to it. A mirror of the BPD data is on [Hugging Face](https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd).
+The [BPD source manifest](data/bpd/sources.csv) records checksums for the stop, calls and collision exports checked by `make verify`. The [boundary manifest](data/boundaries/sources.csv) identifies the map files. Q3 reads the [2025 force extract](data/use_of_force_2025.csv) and a [copy of the 2025 calls](data/calls_for_service.csv). The team also maintains a [Hugging Face data archive](https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd).
 
 ## Repository structure
 
 ```
 .
 ├── main.ipynb                 # main narrative: summarises all results, no heavy computation
+├── contributions_and_reflections.ipynb   # individual contributions and reflections
 ├── notebooks/                 # analysis notebooks, run in order by `make all`
 │   ├── q1_01_stop_duration.ipynb          # Q1: stop duration with and without a call
 │   ├── q2_injury_timing.ipynb             # Q2 hourly injury calls and collisions
@@ -113,14 +112,10 @@ runs the Python tests in [`tests/`](tests/) with `unittest` and the [Q3 R tests]
 
 ## Authors and contributions
 
-> **TODO (team):** team member names, and a link to the contributions and reflections notebook.
+Rosa Jahankhah, David H. Collin, Esteban Lopez and Reema Rafifar.
 
-## Use of AI tools
-
-See [`ai-documentation.txt`](ai-documentation.txt).
-
-> **TODO (team):** create this file.
+The [contributions and reflections notebook](contributions_and_reflections.ipynb) contains individual accounts of the project work.
 
 ## License
 
-> **TODO (team):** choose licenses for code, data and text (the course suggests Victoria Stodden's Reproducible Research Standard) and add a `LICENSE` file.
+Project licensing is pending a team decision.
