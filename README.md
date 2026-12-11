@@ -8,14 +8,12 @@ STAT 159 (Fall 2026) final project, Team 33.
 
 ## Overview
 
-The Berkeley Police Department publishes data on traffic stops, calls for service, use of force and traffic collisions through its [Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search). We use the 2025 records to ask four questions about how police activity relates to public safety in Berkeley:
+A citywide total can hide differences that matter to residents. Two areas can have the same number of traffic stops even if one has many more injury crashes. A common type of call can appear often in force reports even when its force rate is low. We compare stop duration, call volume, crash timing and geography using four 2025 datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search).
 
 1. **Stop duration.** How does the duration of a police stop differ depending on whether it began with a call for service, and does that hold for both pedestrian and vehicle stops?
 2. **Timing of injuries.** Do injury-related traffic calls and reported injury collisions peak at the same times of day, and does the pattern change on weekends?
 3. **Use of force by call type.** Do use-of-force incidents come disproportionately from certain call types once you adjust for how often each call type happens?
 4. **Traffic enforcement and crashes.** Is traffic enforcement aimed at where crashes happen? Do the areas with the most injury collisions also get the most traffic stops?
-
-> **TODO (team):** a few sentences on why these questions matter.
 
 ## Key findings
 
