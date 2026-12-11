@@ -25,7 +25,7 @@ The Berkeley Police Department publishes data on traffic stops, calls for servic
 
 **Q3.** We matched 130 of 277 recorded force incidents by date and block address across 44,403 eligible dispatched calls. Violent/weapons calls had the highest matched rate, 17.05 per 1,000 calls, versus 2.93 per 1,000 citywide (rate ratio 5.82, 95% interval 3.59–8.49). [Q3 analysis](notebooks/02_uof_cfs_rates.ipynb) · [Rate table](results/uof_rate_ratios.csv)
 
-**Q4.** Across Berkeley's 33 census tracts, traffic stops rise roughly in proportion to injury collisions: a tract with twice as many injury collisions gets about twice as many stops (Spearman rho 0.61, 95% CI 0.31 to 0.80; negative binomial elasticity 1.01, 95% CI 0.62 to 1.40). The result holds under every robustness check. At the level of BPD's 14 police beats, the relationship is too weak and noisy to detect with one year of data. See the Q4 section of [`main.ipynb`](main.ipynb).
+**Q4.** Across 33 census tracts, a tract with twice as many injury collisions had about twice as many expected traffic stops in the fitted model (slope 1.01, 95% interval 0.62–1.40). The rank correlation was 0.61. Estimates across the 14 police beats were too imprecise to draw the same conclusion. [Q4 analysis](notebooks/q4_02_enforcement_vs_crashes.ipynb) · [Sensitivity checks](notebooks/q4_03_robustness.ipynb)
 
 ## Data
 
