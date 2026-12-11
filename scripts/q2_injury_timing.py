@@ -10,7 +10,11 @@ import pandas as pd
 
 CALL_CODES = ("1180", "1181", "20001")
 INJURY_LABELS = ("Serious Injury", "Minor Injury", "Possible Injury", "Unspecified Injury")
-RELEASE = "https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd/resolve/main/2025"
+DATA_REVISION = "aba8e17e49b02413255e513ad01fba41a8b206ad"
+RELEASE = (
+    "https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd"
+    f"/resolve/{DATA_REVISION}/2025"
+)
 SHA256 = {
     "calls_for_service.csv": "5e448b0998f4ebd1a2b856dd971bbe85983461e858452a2c93a650141c7841c4",
     "collisions.csv": "426a1e01dad9f8f70739c0de89d8185f31c3ebb6e77fa5bdcf8b14cc8307dcaa",
