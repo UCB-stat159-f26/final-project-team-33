@@ -5,7 +5,7 @@
 #   make test    run the unit tests
 #   make verify  check the raw BPD files against their recorded checksums
 #   make data    rebuild the 2025 extracts in data/bpd/2025/ from the raw files
-#   make clean   delete generated Q1 and Q4 outputs (rebuild them with `make all`)
+#   make clean   delete generated Q1, Q3, and Q4 outputs (rebuild them with `make all`)
 #
 # Commands run inside the environment through `conda run`, so `make all` and
 # `make test` work without activating it first.
@@ -16,6 +16,9 @@ RUN := conda run --no-capture-output -n $(ENV_NAME)
 # Notebooks run in this order: each one reads files the previous ones saved.
 # Add each question's notebooks here, before main.ipynb, which only displays
 # results and must run last.
+R_NOTEBOOKS := \
+	notebooks/02_uof_cfs_rates.ipynb
+
 NOTEBOOKS := \
 	notebooks/q1_01_stop_duration.ipynb \
 	notebooks/q4_01_clean.ipynb \
@@ -27,7 +30,7 @@ NOTEBOOKS := \
 
 # Create the environment the first time; afterwards update it so it matches
 # environment.yml exactly (--prune removes packages that were taken out).
-# The last line registers it as a Jupyter kernel named "Python (bpd-team33)".
+# Also registers Python and R Jupyter kernels for this environment.
 env:
 	@if conda env list | grep -q "^$(ENV_NAME) "; then \
 		echo "Updating environment $(ENV_NAME)"; \
@@ -38,13 +41,16 @@ env:
 	fi
 	$(RUN) python -m ipykernel install --user --name $(ENV_NAME) \
 		--display-name "Python ($(ENV_NAME))"
+	$(RUN) Rscript -e "IRkernel::installspec(name = 'ir-$(ENV_NAME)', displayname = 'R ($(ENV_NAME))')"
 
 # Execute each notebook in place, so the saved copies show fresh outputs.
-# kernel_name makes every notebook use this environment. The other options keep
-# reruns of an unchanged analysis from creating git diffs: record_timing=False
-# leaves out per-cell run times, and the second (non-executing) pass merges
-# printed output that Jupyter sometimes splits into chunks at random points.
 all:
+	@for nb in $(R_NOTEBOOKS); do \
+		echo "Running $$nb"; \
+		$(RUN) jupyter nbconvert --to notebook --execute --inplace \
+			--ExecutePreprocessor.kernel_name=ir-$(ENV_NAME) \
+			--ExecutePreprocessor.record_timing=False $$nb || exit 1; \
+	done
 	@for nb in $(NOTEBOOKS); do \
 		echo "Running $$nb"; \
 		$(RUN) jupyter nbconvert --to notebook --execute --inplace \
@@ -57,6 +63,7 @@ all:
 # unittest discovery also runs any pytest-style test classes written as unittest.
 test:
 	$(RUN) python -B -m unittest discover -s tests -v
+	$(RUN) Rscript -e "testthat::test_file('tests/test_uof_cfs.R')"
 
 verify:
 	$(RUN) python scripts/bpd_data.py
@@ -72,3 +79,5 @@ clean:
 	rm -f results/q1_*.csv
 	rm -f figures/q4_*.png
 	rm -f figures/q1_*.png
+	rm -f results/uof_*.csv
+	rm -f results/fig_*uof*.png
