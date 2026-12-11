@@ -34,7 +34,7 @@ A citywide total can hide differences that matter to residents. Two areas can ha
 | BPD Use of Force (Q3) | [Raw records](data/raw_use_of_force.csv), [2025 extract](data/use_of_force_2025.csv) |
 | Census tract and police beat boundaries (used by Q4) | [`data/boundaries/`](data/boundaries/), described in [`data/boundaries/README.md`](data/boundaries/README.md) |
 
-Every raw file has a recorded source link and SHA-256 checksum in a `sources.csv` file next to it. A mirror of the BPD data is on [Hugging Face](https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd).
+The [BPD source manifest](data/bpd/sources.csv) records checksums for the stop, calls and collision exports checked by `make verify`. The [boundary manifest](data/boundaries/sources.csv) identifies the map files. Q3 reads the [2025 force extract](data/use_of_force_2025.csv) and a [copy of the 2025 calls](data/calls_for_service.csv). The team also maintains a [Hugging Face data archive](https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd).
 
 ## Repository structure
 
@@ -113,12 +113,6 @@ runs the Python tests in [`tests/`](tests/) with `unittest` and the [Q3 R tests]
 
 > **TODO (team):** team member names, and a link to the contributions and reflections notebook.
 
-## Use of AI tools
-
-See [`ai-documentation.txt`](ai-documentation.txt).
-
-> **TODO (team):** create this file.
-
 ## License
 
-> **TODO (team):** choose licenses for code, data and text (the course suggests Victoria Stodden's Reproducible Research Standard) and add a `LICENSE` file.
+Project licensing is pending a team decision.
