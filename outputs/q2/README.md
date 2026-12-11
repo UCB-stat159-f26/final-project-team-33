@@ -41,4 +41,4 @@ The project’s `make all` target also runs Q2 before the main narrative.
 
 Intervals include their start and exclude their end. In the boundary comparison, a clock interval ending at an earlier hour crosses midnight. Each event keeps its own day group. On weekends, three of four alignments yield a shared busiest interval. With boundaries one hour past the primary alignment, calls peak from 9 a.m. to 1 p.m. and collision reports from 1 to 5 p.m.
 
-![Distributions of weekday and weekend injuries. Calls use solid bars and circles. Collision reports use hatching and diamonds.](injury_timing.png)
+![Distributions of weekday and weekend injuries. Injury-related traffic calls use solid blue bars and circles. Reported injury collisions use hatched red bars and diamonds.](injury_timing.png)
