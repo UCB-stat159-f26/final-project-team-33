@@ -1,0 +1,15 @@
+source,day_group,width_hours,start_hour,end_hour,count,total,percent,tied
+Calls,All days,1,17,18,62,625,9.920000,False
+Calls,Weekdays,1,17,18,54,496,10.887097,False
+Calls,Weekends,1,11,12,12,129,9.302326,True
+Calls,Weekends,1,12,13,12,129,9.302326,True
+Collisions,All days,1,17,18,58,499,11.623246,False
+Collisions,Weekdays,1,17,18,53,403,13.151365,False
+Collisions,Weekends,1,12,13,9,96,9.375000,True
+Collisions,Weekends,1,16,17,9,96,9.375000,True
+Calls,All days,4,12,16,190,625,30.400000,False
+Calls,Weekdays,4,16,20,155,496,31.250000,False
+Calls,Weekends,4,12,16,40,129,31.007752,False
+Collisions,All days,4,12,16,158,499,31.663327,False
+Collisions,Weekdays,4,12,16,126,403,31.265509,False
+Collisions,Weekends,4,12,16,32,96,33.333333,False
