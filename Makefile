@@ -5,7 +5,7 @@
 #   make test    run the unit tests
 #   make verify  check the raw BPD files against their recorded checksums
 #   make data    rebuild the 2025 extracts in data/bpd/2025/ from the raw files
-#   make clean   delete generated Q1, Q3, and Q4 outputs (rebuild them with `make all`)
+#   make clean   delete generated Q1 through Q4 outputs (rebuild them with `make all`)
 #
 # Commands run inside the environment through `conda run`, so `make all` and
 # `make test` work without activating it first.
@@ -21,6 +21,7 @@ R_NOTEBOOKS := \
 
 NOTEBOOKS := \
 	notebooks/q1_01_stop_duration.ipynb \
+	notebooks/q2_injury_timing.ipynb \
 	notebooks/q4_01_clean.ipynb \
 	notebooks/q4_02_enforcement_vs_crashes.ipynb \
 	notebooks/q4_03_robustness.ipynb \
@@ -74,6 +75,8 @@ data:
 # Only removes files that `make all` recreates. Raw data, boundaries and the
 # 2025 extracts are never touched.
 clean:
+	rm -f outputs/q2/timing.csv outputs/q2/peak_intervals.csv
+	rm -f outputs/q2/window_alignment.csv outputs/q2/injury_timing.png
 	rm -f data/processed/q4_*.csv
 	rm -f results/q4_*.csv
 	rm -f results/q1_*.csv

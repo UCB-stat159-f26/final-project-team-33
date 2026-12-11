@@ -1,0 +1,25 @@
+day_group,source,offset_hours,start_hour,end_hour,count,total,percent
+All days,Calls,0,12,16,190,625,30.400000
+Weekdays,Calls,0,16,20,155,496,31.250000
+Weekends,Calls,0,12,16,40,129,31.007752
+All days,Collisions,0,12,16,158,499,31.663327
+Weekdays,Collisions,0,12,16,126,403,31.265509
+Weekends,Collisions,0,12,16,32,96,33.333333
+All days,Calls,1,13,17,195,625,31.200000
+Weekdays,Calls,1,13,17,158,496,31.854839
+Weekends,Calls,1,9,13,39,129,30.232558
+All days,Collisions,1,13,17,163,499,32.665331
+Weekdays,Collisions,1,13,17,131,403,32.506203
+Weekends,Collisions,1,13,17,32,96,33.333333
+All days,Calls,2,14,18,210,625,33.600000
+Weekdays,Calls,2,14,18,175,496,35.282258
+Weekends,Calls,2,10,14,42,129,32.558140
+All days,Collisions,2,14,18,182,499,36.472946
+Weekdays,Collisions,2,14,18,153,403,37.965261
+Weekends,Collisions,2,10,14,30,96,31.250000
+All days,Calls,3,15,19,199,625,31.840000
+Weekdays,Calls,3,15,19,166,496,33.467742
+Weekends,Calls,3,11,15,43,129,33.333333
+All days,Collisions,3,15,19,170,499,34.068136
+Weekdays,Collisions,3,15,19,142,403,35.235732
+Weekends,Collisions,3,11,15,30,96,31.250000

@@ -10,7 +10,11 @@ import pandas as pd
 
 CALL_CODES = ("1180", "1181", "20001")
 INJURY_LABELS = ("Serious Injury", "Minor Injury", "Possible Injury", "Unspecified Injury")
-RELEASE = "https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd/resolve/main/2025"
+DATA_REVISION = "aba8e17e49b02413255e513ad01fba41a8b206ad"
+RELEASE = (
+    "https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd"
+    f"/resolve/{DATA_REVISION}/2025"
+)
 SHA256 = {
     "calls_for_service.csv": "5e448b0998f4ebd1a2b856dd971bbe85983461e858452a2c93a650141c7841c4",
     "collisions.csv": "426a1e01dad9f8f70739c0de89d8185f31c3ebb6e77fa5bdcf8b14cc8307dcaa",
@@ -80,23 +84,29 @@ def collision_times(
     return local[collisions["Injury Severity"].isin(severities)]
 
 
-def timing_profile(calls: pd.Series, collisions: pd.Series, width: int = 1) -> pd.DataFrame:
+def timing_profile(
+    calls: pd.Series, collisions: pd.Series, width: int = 1, offset: int = 0
+) -> pd.DataFrame:
     """Count two Series of local event times in fixed clock intervals.
 
-    width is an integer number of hours dividing 24. Intervals start at
-    midnight and include their left endpoint. The result is a DataFrame of
+    width is an integer number of hours dividing 24. offset is the first
+    starting hour, from 0 to width minus 1. Intervals include their left
+    endpoint and wrap at midnight. Each event keeps its own local day group.
+    The result is a DataFrame of
     counts, totals and percentages for each source and day group. Empty
     intervals have count zero. Empty groups have undefined percentages.
     """
     if not isinstance(width, int) or width < 1 or 24 % width:
         raise ValueError("Interval width must be a positive integer divisor of 24.")
+    if not isinstance(offset, int) or not 0 <= offset < width:
+        raise ValueError("Interval offset must be an integer from zero to width minus one.")
     frames = []
     for source, times in (("Calls", calls), ("Collisions", collisions)):
         weekend = times.dt.dayofweek >= 5
         groups = (("All days", times), ("Weekdays", times[~weekend]), ("Weekends", times[weekend]))
         for group, values in groups:
-            starts = values.dt.hour // width * width
-            counts = starts.value_counts().reindex(range(0, 24, width), fill_value=0)
+            starts = (values.dt.hour - offset) % 24 // width * width + offset
+            counts = starts.value_counts().reindex(range(offset, 24, width), fill_value=0)
             frames.append(pd.DataFrame({
                 "source": source,
                 "day_group": group,

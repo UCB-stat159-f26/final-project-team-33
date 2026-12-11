@@ -89,6 +89,24 @@ class InjuryTimingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             timing_profile(times, times, width=5)
 
+    def test_shifted_intervals_wrap_midnight_and_preserve_local_weekends(self):
+        times = pd.Series(pd.to_datetime([
+            "2025-01-03 23:50", "2025-01-04 00:10", "2025-01-04 02:59",
+            "2025-01-04 03:00", "2025-01-05 06:59", "2025-01-06 00:05",
+        ]))
+        profile = timing_profile(times, times, width=4, offset=3)
+        calls = profile[profile.source == "Calls"]
+        weekend = calls[calls.day_group == "Weekends"].set_index("start_hour")
+        self.assertEqual(weekend.loc[23, "count"], 2)
+        self.assertEqual(weekend.loc[3, "count"], 2)
+        self.assertEqual(weekend["count"].sum(), 4)
+        weekday = calls[calls.day_group == "Weekdays"]
+        self.assertEqual(peak_bins(weekday).start_hour.tolist(), [23])
+        self.assertEqual(peak_bins(weekday)["count"].tolist(), [2])
+        for offset in (-1, 4):
+            with self.assertRaisesRegex(ValueError, "offset"):
+                timing_profile(times, times, width=4, offset=offset)
+
     def test_omits_same_month_from_both_sources(self):
         calls = pd.Series(pd.to_datetime(["2025-01-02 17:00", "2025-02-03 10:00"]))
         crashes = pd.Series(pd.to_datetime(["2025-01-02 16:00", "2025-02-03 10:45"]))

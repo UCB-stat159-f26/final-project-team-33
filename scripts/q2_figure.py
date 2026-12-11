@@ -11,10 +11,12 @@ def timing_figure(profile: pd.DataFrame) -> Figure:
     """Plot a combined one-hour and four-hour timing_profile DataFrame.
 
     Return a Matplotlib Figure with the same percentage scale across day
-    groups for each interval width. Dots identify all tied hourly maxima.
+    groups for each interval width. Circles and diamonds identify all tied hourly maxima.
     """
-    ink, muted = "#182E43", "#486073"
-    colors = {"Calls": "#126585", "Collisions": "#C35229"}
+    ink, muted = "#222222", "#505050"
+    fills = {"Calls": "#303030", "Collisions": "#d9d9d9"}
+    hatches = {"Calls": None, "Collisions": "////"}
+    markers = {"Calls": "o", "Collisions": "D"}
     offsets = {"Calls": -0.2, "Collisions": 0.2}
     fig, axes = plt.subplots(2, 2, figsize=(13, 8.3), facecolor="white")
     fig.subplots_adjust(left=0.063, right=0.985, bottom=0.135, top=0.742,
@@ -23,8 +25,9 @@ def timing_figure(profile: pd.DataFrame) -> Figure:
              fontsize=22, weight="bold", color=ink)
     fig.text(0.063, 0.892, "Berkeley, 2025  •  Each percentage uses the total for that source and day group.",
              fontsize=12, color=muted)
-    fig.legend(handles=[Patch(color=colors["Calls"], label="Injury-related traffic calls"),
-                        Patch(color=colors["Collisions"], label="Reported injury collisions")],
+    fig.legend(handles=[Patch(facecolor=fills["Calls"], edgecolor=ink, label="Injury-related traffic calls"),
+                        Patch(facecolor=fills["Collisions"], edgecolor=ink, hatch=hatches["Collisions"],
+                              label="Reported injury collisions")],
                loc="upper left", bbox_to_anchor=(0.063, 0.864), borderaxespad=0,
                frameon=False, ncol=2, handlelength=1.2, fontsize=11, labelcolor=ink)
 
@@ -39,17 +42,19 @@ def timing_figure(profile: pd.DataFrame) -> Figure:
         top.set_title(group, loc="left", color=ink, weight="bold", fontsize=15, pad=12)
         top.set_title(f"{totals['Calls']} calls  ·  {totals['Collisions']} collisions",
                       loc="right", color=muted, fontsize=10.5, pad=13)
-        for source, color in colors.items():
+        for source, color in fills.items():
+            style = dict(facecolor=color, edgecolor=ink, linewidth=0.65, hatch=hatches[source])
             records = subset[subset.source == source]
             hourly = records[records.width_hours == 1]
             x = hourly.start_hour + offsets[source]
-            top.bar(x, hourly.percent, width=0.37, color=color)
+            top.bar(x, hourly.percent, width=0.37, **style)
             peak = hourly["count"].eq(hourly["count"].max()) & hourly["count"].gt(0)
-            top.scatter(x[peak], hourly.percent[peak] + 0.57, color=color, s=24, zorder=3)
+            top.scatter(x[peak], hourly.percent[peak] + 0.59, marker=markers[source], s=25,
+                        facecolor=color, edgecolor=ink, linewidth=0.9, zorder=3)
 
             blocks = records[records.width_hours == 4]
             bars = bottom.bar(blocks.start_hour / 4 + offsets[source], blocks.percent,
-                              width=0.37, color=color)
+                              width=0.37, **style)
             bottom.bar_label(bars, fmt="%.1f", fontsize=9, padding=3, color=ink)
 
         top.set(xlim=(-0.65, 23.65), ylim=(0, hour_limit))
@@ -63,14 +68,14 @@ def timing_figure(profile: pd.DataFrame) -> Figure:
         for axis in (top, bottom):
             axis.set_axisbelow(True)
             axis.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
-            axis.grid(axis="y", color="#DCE4E9", linewidth=0.8)
+            axis.grid(axis="y", color="#dedede", linewidth=0.8)
             axis.tick_params(length=0, pad=5, colors=muted, labelsize=10)
             for spine in axis.spines.values():
                 spine.set_visible(False)
-            axis.axhline(0, color="#9DAEBA", linewidth=1.1)
+            axis.axhline(0, color="#999999", linewidth=1.1)
         top.tick_params(axis="x", labelsize=8.5)
 
-    fig.text(0.063, 0.042, "Dots mark all peak hours, including ties. Weekends are Saturday and Sunday.",
+    fig.text(0.063, 0.042, "Circles mark peak call hours. Diamonds mark peak collision hours. All ties are shown.",
              color=muted, fontsize=10)
     fig.text(0.063, 0.017, "Berkeley Police Department  •  Calls for service and collision reports. Times are local to Berkeley.",
              color=muted, fontsize=9)
