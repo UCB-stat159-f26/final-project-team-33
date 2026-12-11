@@ -41,7 +41,7 @@ Files for each question start with its number (`q1_` to `q4_`). Analysis noteboo
 
 ```
 .
-├── main.ipynb                 # main narrative: summarises all results, no heavy computation
+├── main.ipynb                 # main narrative: summarizes all results, no heavy computation
 ├── contributions_and_reflections.ipynb   # individual contributions and reflections
 ├── notebooks/                 # analysis notebooks, run in order by `make all`
 │   ├── q1_01_stop_duration.ipynb          # Q1: stop duration with and without a call
@@ -84,7 +84,7 @@ make test       # run the Python and R tests
 make all        # run every notebook in order, then main.ipynb
 ```
 
-The Makefile runs commands inside the environment, so you do not need to activate it first. To work interactively, activate it and open Jupyter, choosing **R (bpd-team33)** for the use-of-force notebook and **Python (bpd-team33)** for the other notebooks:
+The Makefile runs commands inside the environment, so you do not need to activate it first. To work interactively, activate it and open Jupyter, choosing **R (bpd-team33)** for the two Q3 use-of-force notebooks and **Python (bpd-team33)** for the other notebooks:
 
 ```bash
 conda activate bpd-team33
@@ -122,4 +122,4 @@ The [contributions and reflections notebook](contributions_and_reflections.ipynb
 
 ## License
 
-Project licensing is pending a team decision.
+The code, data and text are released under the Reproducible Research Standard; see [`LICENSE`](LICENSE).
