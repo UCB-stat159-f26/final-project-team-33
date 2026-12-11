@@ -21,3 +21,9 @@ __pycache__/
 
 # --- Local re-downloads from scripts/bpd_data.py --download-to ---
 downloads/
+
+# --- R / Positron ---
+.Rhistory
+.RData
+.Rproj.user/
+*.Rout

@@ -12,3 +12,13 @@ dependencies:
   - jupyterlab
   - ipykernel
   - pytest<9
+  - r-base
+  - r-irkernel
+  - r-dplyr
+  - r-tidyr
+  - r-stringr
+  - r-lubridate
+  - r-ggplot2
+  - r-readr
+  - r-scales
+  - r-testthat
