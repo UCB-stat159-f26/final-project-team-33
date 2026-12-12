@@ -8,7 +8,13 @@ add the Q1 sections to main.ipynb, the README and the Makefile. I ran all the co
 tests myself, checked the results against the data, and reviewed every change before
 committing.
 
-David (Q2): ChatGPT was used primarily to assist with boilerplate code, environment dependency checks, and technical troubleshooting. The majority of the notebook was independently written, developed, and executed by me. I also ran and verified the tests and independently conducted the analysis, developed the analytical methodology, and interpreted the results. 
+David (Q2): ChatGPT was used primarily to assist with boilerplate code,
+environment dependency checks, and technical troubleshooting. The majority
+of the notebook was independently written, developed, and executed by me.
+I also ran and verified the tests and independently conducted the analysis,
+developed the analytical methodology, and interpreted the results. AI
+assistance served a supplementary role in supporting implementation and
+computational reproducibility.
 
 Esteban (Q3):
 
