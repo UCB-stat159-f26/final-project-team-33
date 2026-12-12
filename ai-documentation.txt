@@ -14,7 +14,13 @@ of the notebook was independently written, developed, and executed by me.
 I also ran and verified the tests and independently conducted the analysis,
 developed the analytical methodology, and interpreted the results.
 
-Esteban (Q3): Gemini was used to help assist with terminal commands and navigating Github's Pull requests feature. Additionally, the functionality of code was run through Gemini to help with troubleshooting. More specifically, for the uof_cfs_functions.R file, Gemini took my code and verified that the functions were working and did what I needed them to do without error. I also used Gemini to help draft the unit tests and verify that the my additions to the README and Makefile were sound. 
+Esteban (Q3): Gemini was used to help assist with terminal commands 
+and navigating Github'sPull requests feature. Additionally, the functionality 
+of code was run through Gemini to help with troubleshooting. More specifically, 
+for the uof_cfs_functions.R file, Gemini took my code and verified 
+that the functions were working and did what I needed them to do without error. 
+I also used Gemini to help draft the unit tests and verify that the 
+my additions to the README and Makefile were sound. 
 
 Reema (Q4): I used Claude to explain concepts I asked about, such as the difference between tracts and
 beats, and fully develop a robust analysis plan. Claude helped me draft and debug my Q4 helper functions,
