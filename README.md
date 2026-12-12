@@ -21,7 +21,7 @@ A citywide total can hide differences that matter to residents. Two areas can ha
 
 **Q2.** Injury-related traffic calls and reported injury collisions both peaked from 5 to 6 p.m. on weekdays. On weekends each series had two tied peak hours, sharing noon to 1 p.m. With four-hour intervals starting at midnight, 31% of weekend calls and 33% of weekend injury collision reports fell between noon and 4 p.m. [Q2 analysis notebook](notebooks/q2_01_injury_timing.ipynb) · [Data definitions and results](notebooks/q2_README.md)
 
-**Q3.** We matched 130 of 277 recorded force incidents by date and block address across 44,403 eligible dispatched calls. Violent/weapons calls had the highest matched rate, 17.05 per 1,000 calls, versus 2.93 per 1,000 citywide (rate ratio 5.82, 95% interval 3.59–8.49). [Q3 analysis](notebooks/q3_02_uof_cfs_rates.ipynb) · [Rate table](results/q3_uof_rate_ratios.csv)
+**Q3.** We matched 130 of 277 recorded force incidents by date and block address across 44,403 eligible dispatched calls. Violent/weapons calls had the highest matched rate, 17.05 per 1,000 calls, versus 2.93 per 1,000 citywide (rate ratio 5.82, 95% interval 3.59–8.49). [Q3 analysis](notebooks/q3_02_uof_cfs_rates.ipynb) · [Rate table](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/results/q3_uof_rate_ratios.csv)
 
 **Q4.** Across 33 census tracts, a tract with twice as many injury collisions had about twice as many expected traffic stops in the fitted model (slope 1.01, 95% interval 0.62–1.40). The rank correlation was 0.61. Estimates across the 14 police beats were too imprecise to draw the same conclusion. [Q4 analysis](notebooks/q4_02_enforcement_vs_crashes.ipynb) · [Sensitivity checks](notebooks/q4_03_robustness.ipynb)
 
@@ -29,11 +29,11 @@ A citywide total can hide differences that matter to residents. Two areas can ha
 
 | Source | Location in this repository |
 | --- | --- |
-| BPD Stop Data, Calls for Service, Collision Data, Use of Force (raw exports) | [`data/bpd/raw/`](data/bpd/raw/), described in [`data/bpd/README.md`](data/bpd/README.md) |
-| Calendar-year 2025 extracts used in the analysis | [`data/bpd/2025/`](data/bpd/2025/), described in [`data/bpd/2025/README.md`](data/bpd/2025/README.md) |
-| Census tract and police beat boundaries (used by Q4) | [`data/boundaries/`](data/boundaries/), described in [`data/boundaries/README.md`](data/boundaries/README.md) |
+| BPD Stop Data, Calls for Service, Collision Data, Use of Force (raw exports) | [`data/bpd/raw/`](https://github.com/UCB-stat159-f26/final-project-team-33/tree/main/data/bpd/raw), described in [`data/bpd/README.md`](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/data/bpd/README.md) |
+| Calendar-year 2025 extracts used in the analysis | [`data/bpd/2025/`](https://github.com/UCB-stat159-f26/final-project-team-33/tree/main/data/bpd/2025), described in [`data/bpd/2025/README.md`](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/data/bpd/2025/README.md) |
+| Census tract and police beat boundaries (used by Q4) | [`data/boundaries/`](https://github.com/UCB-stat159-f26/final-project-team-33/tree/main/data/boundaries), described in [`data/boundaries/README.md`](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/data/boundaries/README.md) |
 
-The [BPD source manifest](data/bpd/sources.csv) records checksums for the stop, calls and collision exports checked by `make verify`. The [boundary manifest](data/boundaries/sources.csv) identifies the map files. The team also maintains a [Hugging Face data archive](https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd).
+The [BPD source manifest](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/data/bpd/sources.csv) records checksums for the stop, calls and collision exports checked by `make verify`. The [boundary manifest](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/data/boundaries/sources.csv) identifies the map files. The team also maintains a [Hugging Face data archive](https://huggingface.co/datasets/stat159-f26-team33/stat159-team33-bpd).
 
 ## Repository structure
 
@@ -116,7 +116,7 @@ The Binder badge at the top of this page opens the repository in JupyterLab in t
 make test
 ```
 
-runs the Python tests in [`tests/`](tests/) with `unittest` and the [Q3 R tests](tests/test_uof_cfs.R) with `testthat`. The Q2 tests cover local dates, midnight boundaries, injury definitions and tied peak hours. The Q4 tests in [`tests/test_enforcement.py`](tests/test_enforcement.py) cover coordinate conversion, matching points to areas, parsing and categorizing Vehicle Code sections, the bootstrap correlation, and the count regression (checked against simulated data with known answers).
+runs the Python tests in [`tests/`](https://github.com/UCB-stat159-f26/final-project-team-33/tree/main/tests) with `unittest` and the [Q3 R tests](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/tests/test_uof_cfs.R) with `testthat`. The Q2 tests cover local dates, midnight boundaries, injury definitions and tied peak hours. The Q4 tests in [`tests/test_enforcement.py`](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/tests/test_enforcement.py) cover coordinate conversion, matching points to areas, parsing and categorizing Vehicle Code sections, the bootstrap correlation, and the count regression (checked against simulated data with known answers).
 
 ## Authors and contributions
 
@@ -126,4 +126,4 @@ The [contributions and reflections notebook](contributions_and_reflections.ipynb
 
 ## License
 
-The code, data and text are released under the Reproducible Research Standard; see [`LICENSE`](./LICENSE).
+The code, data and text are released under the Reproducible Research Standard; see [`LICENSE`](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/LICENSE).
