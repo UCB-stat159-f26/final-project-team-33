@@ -102,7 +102,7 @@ def timing_profile(
         raise ValueError("Interval offset must be an integer from zero to width minus one.")
     frames = []
     for source, times in (("Calls", calls), ("Collisions", collisions)):
-        weekend = times.dt.dayofweek >= 5
+        weekend = times.dt.day_of_week >= 5
         groups = (("All days", times), ("Weekdays", times[~weekend]), ("Weekends", times[weekend]))
         for group, values in groups:
             starts = (values.dt.hour - offset) % 24 // width * width + offset
