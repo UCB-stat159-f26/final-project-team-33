@@ -19,6 +19,9 @@ __pycache__/
 .venv/
 .env
 
+# --- MyST website build (made by `make html` and the deploy workflow) ---
+_build/
+
 # --- Local re-downloads from scripts/bpd_data.py --download-to ---
 downloads/
 

@@ -6,6 +6,7 @@
 #   make verify  check the raw BPD files against their recorded checksums
 #   make data    rebuild the 2025 extracts in data/bpd/2025/ from the raw files
 #   make clean   delete generated Q1 through Q4 outputs (rebuild them with `make all`)
+#   make html    build the MyST website into _build/html (needs `myst` on PATH)
 #
 # Commands run inside the environment through `conda run`, so `make all` and
 # `make test` work without activating it first.
@@ -29,7 +30,7 @@ NOTEBOOKS := \
 	contributions_and_reflections.ipynb \
 	main.ipynb
 
-.PHONY: env all test verify data clean
+.PHONY: env all test verify data clean html
 
 # Create the environment the first time; afterwards update it so it matches
 # environment.yml exactly (--prune removes packages that were taken out).
@@ -73,6 +74,13 @@ verify:
 
 data:
 	$(RUN) python scripts/prepare_bpd_2025.py
+
+# Build the website locally, the same way .github/workflows/deploy.yml does on
+# GitHub. MyST is a Node.js tool and is not in environment.yml, so install it
+# once with `npm install -g mystmd` (or `pip install mystmd`). Open the result
+# with `myst start`, or look at _build/html/index.html.
+html:
+	myst build --html
 
 # Only removes files that `make all` recreates. Raw data, boundaries and the
 # 2025 extracts are never touched.
