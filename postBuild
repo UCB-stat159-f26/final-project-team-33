@@ -1,0 +1,16 @@
+#!/bin/bash
+# Binder runs this once, after installing environment.yml.
+#
+# Our notebooks ask for the kernels "bpd-team33" (Python) and "ir-bpd-team33" (R),
+# the names `make env` registers on our own machines. Binder installs the packages
+# but registers neither name, so the notebooks would open with no kernel. Register
+# both here, pointing at Binder's environment, with the same names `make env` uses.
+#
+# This file sits at the repository root rather than in binder/: if a binder/ folder
+# exists, Binder reads only the files inside it and ignores the root environment.yml.
+
+# Stop at the first failing command so a broken setup fails the Binder build
+set -euo pipefail
+
+python -m ipykernel install --user --name bpd-team33 --display-name "Python (bpd-team33)"
+Rscript -e "IRkernel::installspec(name = 'ir-bpd-team33', displayname = 'R (bpd-team33)')"
