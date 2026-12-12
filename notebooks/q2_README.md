@@ -34,10 +34,10 @@ The project’s `make all` target also runs Q2 before the main narrative.
 
 | File | Contents |
 | --- | --- |
-| [q2_timing.csv](../results/q2_timing.csv) | Counts and percentages in all 24 hourly and six four-hour intervals, including empty intervals. |
-| [q2_peak_intervals.csv](../results/q2_peak_intervals.csv) | Highest-count intervals for each source, day group and width. `tied` flags every row sharing first place. |
-| [q2_window_alignment.csv](../results/q2_window_alignment.csv) | Busiest four-hour intervals after shifting the boundary by zero, one, two or three hours. |
-| [q2_injury_timing.png](../figures/q2_injury_timing.png) | Weekday and weekend distributions, with distinct fills and peak markers for each source. |
+| [q2_timing.csv](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/results/q2_timing.csv) | Counts and percentages in all 24 hourly and six four-hour intervals, including empty intervals. |
+| [q2_peak_intervals.csv](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/results/q2_peak_intervals.csv) | Highest-count intervals for each source, day group and width. `tied` flags every row sharing first place. |
+| [q2_window_alignment.csv](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/results/q2_window_alignment.csv) | Busiest four-hour intervals after shifting the boundary by zero, one, two or three hours. |
+| [q2_injury_timing.png](https://github.com/UCB-stat159-f26/final-project-team-33/blob/main/figures/q2_injury_timing.png) | Weekday and weekend distributions, with distinct fills and peak markers for each source. |
 
 Intervals include their start and exclude their end. In the boundary comparison, a clock interval ending at an earlier hour crosses midnight. Each event keeps its own day group. On weekends, three of four alignments yield a shared busiest interval. With boundaries one hour past the primary alignment, calls peak from 9 a.m. to 1 p.m. and collision reports from 1 to 5 p.m.
 
