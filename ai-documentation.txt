@@ -1,0 +1,15 @@
+AI documentation, Team 33
+
+Rosa (Q1): I used Claude to help me organize the Q1 work, understand the statistical
+concepts (medians for skewed data, bootstrap confidence intervals, permutation tests),
+and debug setup and git problems (conda, branches, file permissions). Claude also drafted
+the Q1 helper functions, unit tests and analysis notebook, and I used the Cursor agent to
+add the Q1 sections to main.ipynb, the README and the Makefile. I ran all the code and
+tests myself, checked the results against the data, and reviewed every change before
+committing.
+
+David (Q2):
+
+Esteban (Q3):
+
+Reema (Q4):
