@@ -1,0 +1,59 @@
+# Builds the MyST website from myst.yml and publishes it to GitHub Pages.
+# Based on the workflow that `myst init --gh-pages` generates.
+# In the repository settings, Pages > Source must be set to "GitHub Actions".
+#
+# The site shows the outputs already saved in the notebooks, so this job
+# does not run any analysis. Run `make all` and commit before merging to main
+# if the outputs have changed.
+
+name: MyST GitHub Pages Deploy
+
+on:
+  push:
+    # Publish whenever main changes (for example, when a pull request is merged)
+    branches: [main]
+  # Also allow a manual run from the Actions tab
+  workflow_dispatch:
+
+env:
+  # The site is served from https://<org>.github.io/<repo>/, so every link
+  # needs the repository name as its prefix.
+  BASE_URL: /${{ github.event.repository.name }}
+
+# Lets the job's token publish to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Run one deployment at a time. A run that is already going finishes,
+# and only the newest queued run is kept.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # Same MyST version the site was tested with locally
+      - name: Install MyST
+        run: npm install -g mystmd@1.12.0
+      - name: Build HTML assets
+        run: myst build --html
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./_build/html"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

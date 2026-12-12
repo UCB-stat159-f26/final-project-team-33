@@ -69,7 +69,9 @@ Files for each question start with its number (`q1_` to `q4_`). Analysis noteboo
 ├── figures/                   # every figure, read by main.ipynb
 ├── results/                   # every result table, read by main.ipynb
 ├── environment.yml            # conda environment (Python and R)
-├── Makefile                   # env, all, test, verify, data, clean
+├── Makefile                   # env, all, test, verify, data, clean, html
+├── myst.yml                   # website pages and their order
+├── .github/workflows/deploy.yml   # publishes the website to GitHub Pages
 └── LICENSE
 ```
 
@@ -97,6 +99,7 @@ Other targets:
 | --- | --- |
 | `make data` | Rebuild the 2025 extracts in `data/bpd/2025/` from the raw files |
 | `make clean` | Delete generated tables and figures (`make all` recreates them) |
+| `make html` | Build the website into `_build/html` (needs [MyST](https://mystmd.org), installed with `npm install -g mystmd`) |
 
 The Binder badge at the top of this page opens the repository in a browser.
 
@@ -122,4 +125,4 @@ The [contributions and reflections notebook](contributions_and_reflections.ipynb
 
 ## License
 
-The code, data and text are released under the Reproducible Research Standard; see [`LICENSE`](LICENSE).
+The code, data and text are released under the Reproducible Research Standard; see [`LICENSE`](./LICENSE).
