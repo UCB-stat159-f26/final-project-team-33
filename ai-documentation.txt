@@ -17,7 +17,7 @@ developed the analytical methodology, and interpreted the results.
 Esteban (Q3):
 
 Reema (Q4): I used Claude to explain concepts I asked about, such as the difference between tracts and
-beats and fully develop a robust analysis plan. Claude helped me draft debug my Q4 helper functions,
-build the unit tests (which I did not previously have experience making), and created a readable first
- versions of the Makefile and README for my other teammates to easily add to. I ran the notebooks and
- tests and made every commit myself.
+beats, and fully develop a robust analysis plan. Claude helped me draft and debug my Q4 helper functions,
+build the unit tests (which I did not previously have experience making), and created readable first
+versions of the Makefile and README for my other teammates to easily add to. I ran the notebooks and
+tests and made every commit myself.
