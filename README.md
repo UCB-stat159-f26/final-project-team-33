@@ -4,7 +4,7 @@
 
 STAT 159 (Fall 2026) final project, Team 33.
 
-[Read the main report](main.ipynb) · [Author contributions and reflections](contributions_and_reflections.ipynb) · [Project website on GitHub Pages](https://ucb-stat159-f26.github.io/final-project-team-33/) (available after deployment)
+[Read the main report](main.ipynb) · [Author contributions and reflections](contributions_and_reflections.ipynb) · [Project website on GitHub Pages](https://ucb-stat159-f26.github.io/final-project-team-33/)
 
 ## Overview
 
@@ -69,6 +69,7 @@ Files for each question start with its number (`q1_` to `q4_`). Analysis noteboo
 ├── figures/                   # every figure, read by main.ipynb
 ├── results/                   # every result table, read by main.ipynb
 ├── environment.yml            # conda environment (Python and R)
+├── postBuild                  # Binder: registers the notebooks' Python and R kernels
 ├── Makefile                   # env, all, test, verify, data, clean, html
 ├── myst.yml                   # website pages and their order
 ├── .github/workflows/deploy.yml   # publishes the website to GitHub Pages
@@ -101,7 +102,7 @@ Other targets:
 | `make clean` | Delete generated tables and figures (`make all` recreates them) |
 | `make html` | Build the website into `_build/html` (needs [MyST](https://mystmd.org), installed with `npm install -g mystmd`) |
 
-The Binder badge at the top of this page opens the repository in a browser.
+The Binder badge at the top of this page opens the repository in JupyterLab in the browser, with nothing to install. Binder builds the environment from `environment.yml`, then runs `postBuild` to register the **Python (bpd-team33)** and **R (bpd-team33)** kernels, so every notebook opens with the right kernel. The first launch after a change to `main` can take several minutes while Binder builds the environment.
 
 ### Reproducibility
 
