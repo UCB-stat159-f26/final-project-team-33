@@ -1,0 +1,47 @@
+# MyST website configuration. Build locally with `make html`; the
+# GitHub Actions workflow in .github/workflows/deploy.yml publishes it
+# to GitHub Pages on every push to main.
+# See https://mystmd.org/guide/frontmatter for the available fields.
+version: 1
+
+project:
+  title: Policing and Traffic Safety in Berkeley, 2025
+  description: >
+    STAT 159 (Fall 2026) final project, Team 33. Stop duration, injury
+    timing, use of force and traffic enforcement in four 2025 datasets
+    from the Berkeley Police Transparency Hub.
+  keywords: ["Berkeley", "policing", "traffic safety", "reproducibility"]
+  authors:
+    - name: Rosa Jahankhah
+    - name: David H. Collin
+    - name: Esteban Lopez
+    - name: Reema Rafifar
+  github: https://github.com/UCB-stat159-f26/final-project-team-33
+  # Adds a "Launch Binder" button to every page, alongside the badge in README.md
+  binder: https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-33/main
+
+  # Page order: the README is the landing page, then the main report,
+  # then the analysis notebooks grouped by question in the order `make all` runs them.
+  toc:
+    - file: README.md
+    - file: main.ipynb
+    - title: "Q1: Stop duration"
+      children:
+        - file: notebooks/q1_01_stop_duration.ipynb
+    - title: "Q2: Timing of injuries"
+      children:
+        - file: notebooks/q2_README.md
+        - file: notebooks/q2_01_injury_timing.ipynb
+    - title: "Q3: Use of force by call type"
+      children:
+        - file: notebooks/q3_01_filter_use_of_force.ipynb
+        - file: notebooks/q3_02_uof_cfs_rates.ipynb
+    - title: "Q4: Traffic enforcement and crashes"
+      children:
+        - file: notebooks/q4_01_clean.ipynb
+        - file: notebooks/q4_02_enforcement_vs_crashes.ipynb
+        - file: notebooks/q4_03_robustness.ipynb
+    - file: contributions_and_reflections.ipynb
+
+site:
+  template: book-theme
