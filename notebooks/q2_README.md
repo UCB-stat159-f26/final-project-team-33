@@ -1,6 +1,6 @@
 # Injury-related traffic calls and collisions in Berkeley, 2025
 
-Do injury-related traffic calls and reported injury collisions peak at the same time of day? In the 2025 records, both peak from **5 to 6 p.m. on weekdays**. On weekends they share a **noon to 1 p.m.** peak, with another hour tied for first in each source. The analysis compares the timing of dispatch and crash reports. [Analysis notebook](../../notebooks/q2_injury_timing.ipynb)
+Do injury-related traffic calls and reported injury collisions peak at the same time of day? In the 2025 records, both peak from **5 to 6 p.m. on weekdays**. On weekends they share a **noon to 1 p.m.** peak, with another hour tied for first in each source. The analysis compares the timing of dispatch and crash reports. [Analysis notebook](q2_01_injury_timing.ipynb)
 
 ## Inputs and definitions
 
@@ -18,14 +18,14 @@ Use the repository’s Conda environment from the project root. This command cre
 make env
 ```
 
-To rerun just the Q2 tests and notebook, activate the environment and run the commands below. The notebook regenerates the four outputs in this directory.
+To rerun just the Q2 tests and notebook, activate the environment and run the commands below. The notebook regenerates the four outputs: the figure in `figures/` and the three tables in `results/`.
 
 ```bash
 conda activate bpd-team33
 python -B -m unittest discover -s tests -p 'test_q2_injury_timing.py'
 python -m jupyter nbconvert --to notebook --execute --inplace \
   --ExecutePreprocessor.kernel_name=bpd-team33 \
-  --ExecutePreprocessor.record_timing=False notebooks/q2_injury_timing.ipynb
+  --ExecutePreprocessor.record_timing=False notebooks/q2_01_injury_timing.ipynb
 ```
 
 The project’s `make all` target also runs Q2 before the main narrative.
@@ -34,11 +34,11 @@ The project’s `make all` target also runs Q2 before the main narrative.
 
 | File | Contents |
 | --- | --- |
-| [timing.csv](timing.csv) | Counts and percentages in all 24 hourly and six four-hour intervals, including empty intervals. |
-| [peak_intervals.csv](peak_intervals.csv) | Highest-count intervals for each source, day group and width. `tied` flags every row sharing first place. |
-| [window_alignment.csv](window_alignment.csv) | Busiest four-hour intervals after shifting the boundary by zero, one, two or three hours. |
-| [injury_timing.png](injury_timing.png) | Weekday and weekend distributions, with distinct fills and peak markers for each source. |
+| [q2_timing.csv](../results/q2_timing.csv) | Counts and percentages in all 24 hourly and six four-hour intervals, including empty intervals. |
+| [q2_peak_intervals.csv](../results/q2_peak_intervals.csv) | Highest-count intervals for each source, day group and width. `tied` flags every row sharing first place. |
+| [q2_window_alignment.csv](../results/q2_window_alignment.csv) | Busiest four-hour intervals after shifting the boundary by zero, one, two or three hours. |
+| [q2_injury_timing.png](../figures/q2_injury_timing.png) | Weekday and weekend distributions, with distinct fills and peak markers for each source. |
 
 Intervals include their start and exclude their end. In the boundary comparison, a clock interval ending at an earlier hour crosses midnight. Each event keeps its own day group. On weekends, three of four alignments yield a shared busiest interval. With boundaries one hour past the primary alignment, calls peak from 9 a.m. to 1 p.m. and collision reports from 1 to 5 p.m.
 
-![Distributions of weekday and weekend injuries. Injury-related traffic calls use solid blue bars and circles. Reported injury collisions use hatched red bars and diamonds.](injury_timing.png)
+![Distributions of weekday and weekend injuries. Injury-related traffic calls use solid blue bars and circles. Reported injury collisions use hatched red bars and diamonds.](../figures/q2_injury_timing.png)

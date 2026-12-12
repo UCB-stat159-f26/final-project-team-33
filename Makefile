@@ -17,11 +17,12 @@ RUN := conda run --no-capture-output -n $(ENV_NAME)
 # Add each question's notebooks here, before main.ipynb, which only displays
 # results and must run last.
 R_NOTEBOOKS := \
-	notebooks/02_uof_cfs_rates.ipynb
+	notebooks/q3_01_filter_use_of_force.ipynb \
+	notebooks/q3_02_uof_cfs_rates.ipynb
 
 NOTEBOOKS := \
 	notebooks/q1_01_stop_duration.ipynb \
-	notebooks/q2_injury_timing.ipynb \
+	notebooks/q2_01_injury_timing.ipynb \
 	notebooks/q4_01_clean.ipynb \
 	notebooks/q4_02_enforcement_vs_crashes.ipynb \
 	notebooks/q4_03_robustness.ipynb \
@@ -76,12 +77,7 @@ data:
 # Only removes files that `make all` recreates. Raw data, boundaries and the
 # 2025 extracts are never touched.
 clean:
-	rm -f outputs/q2/timing.csv outputs/q2/peak_intervals.csv
-	rm -f outputs/q2/window_alignment.csv outputs/q2/injury_timing.png
-	rm -f data/processed/q4_*.csv
-	rm -f results/q4_*.csv
-	rm -f results/q1_*.csv
-	rm -f figures/q4_*.png
-	rm -f figures/q1_*.png
-	rm -f results/uof_*.csv
-	rm -f results/fig_*uof*.png
+	rm -f results/q1_*.csv figures/q1_*.png
+	rm -f results/q2_*.csv figures/q2_*.png
+	rm -f results/q3_*.csv figures/q3_*.png
+	rm -f data/processed/q4_*.csv results/q4_*.csv figures/q4_*.png
